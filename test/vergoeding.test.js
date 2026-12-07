@@ -15,6 +15,24 @@ test('maximaal 150 kilometer per declaratie', () => {
   assert.equal(vergoedeKilometers(200), 150);
 });
 
+test('149 gereden kilometers worden allemaal vergoed', () => {
+  const resultaat = berekenVergoeding({ categorie: 'kilometers', kilometers: 149 });
+  assert.equal(resultaat.opbouw.vergoedeKilometers, 149);
+  assert.equal(resultaat.uitTeKeren, 34.27);
+});
+
+test('150 gereden kilometers worden allemaal vergoed', () => {
+  const resultaat = berekenVergoeding({ categorie: 'kilometers', kilometers: 150 });
+  assert.equal(resultaat.opbouw.vergoedeKilometers, 150);
+  assert.equal(resultaat.uitTeKeren, 34.5);
+});
+
+test('151 gereden kilometers worden beperkt tot 150 vergoede kilometers', () => {
+  const resultaat = berekenVergoeding({ categorie: 'kilometers', kilometers: 151 });
+  assert.equal(resultaat.opbouw.vergoedeKilometers, 150);
+  assert.equal(resultaat.uitTeKeren, 34.5);
+});
+
 test('bedrag met een komma wordt goed gelezen', () => {
   assert.equal(parseBedrag('12,50'), 12.5);
 });
