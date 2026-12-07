@@ -1,0 +1,1 @@
+plannen heten <issuenummer>-plan.md
