@@ -15,5 +15,7 @@ export const MAXIMUM_PER_CATEGORIE = {
   opleiding: 2500,
 };
 
+export const GOEDKEURING_DREMPEL = 250;
+
 // Zonder bon wordt een declaratie tot en met dit bedrag direct ingediend.
 export const BON_VERPLICHT_BOVEN = 50;
