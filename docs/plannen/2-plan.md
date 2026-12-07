@@ -8,10 +8,10 @@ Declaraties waarvan het uiteindelijke uit te keren bedrag hoger is dan €250 la
 
 # Stappen
 
-1. Voeg in `src/vergoeding/tarieven.js` een constante toe voor de goedkeuringsdrempel van €250.
+1. Voeg in `src/vergoeding/tarieven.js` de constante `GOEDKEURING_DREMPEL` toe met de waarde €250.
 2. Bepaal in `berekenVergoeding` na de berekening en afronding van het uit te keren bedrag het goedkeuringsniveau: `manager` boven de drempel, anders `teamleider`.
 3. Voeg `goedkeuring` toe aan `opbouw` voor zowel kilometer- als overige declaraties.
-4. Voeg unit tests toe voor precies €250, €250,01 en een hotelnota van €300 die tot €250 wordt afgetopt.
+4. Voeg unit tests toe voor precies €250 (`teamleider`), €250,01 (`manager`), een hotelnota van €300 die tot €250 wordt afgetopt (`teamleider`), een opleiding van €1.000 (`manager`) en een declaratie van 200 kilometer (`teamleider`).
 
 # Tests
 
